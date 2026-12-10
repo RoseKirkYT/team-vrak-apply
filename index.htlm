@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Vrak — Moderator Application</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #0b0d13;
+      background-image: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #0b0d13 60%);
+    }
+    /* Honeypot : invisible pour les humains, rempli par les bots */
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="text-slate-200 min-h-screen py-12 px-4 font-sans antialiased">
+
+  <div class="max-w-3xl mx-auto">
+    <!-- Header -->
+    <div class="text-center mb-10">
+      <span class="inline-block px-3 py-1 text-xs font-semibold tracking-wider uppercase rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 mb-4">
+        Staff Recruitment
+      </span>
+      <h1 class="text-4xl font-extrabold text-white tracking-tight sm:text-5xl">
+        Team Vrak <span class="text-indigo-500">Mod Applications</span>
+      </h1>
+      <p class="mt-4 text-slate-400 max-w-xl mx-auto">
+        Help keep our community chill, safe, and fun across our Roblox games, modpacks, and upcoming flagship title.
+      </p>
+    </div>
+
+    <!-- Requirements Card -->
+    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 mb-8 backdrop-blur-sm">
+      <h2 class="text-sm font-bold uppercase tracking-wider text-indigo-400 mb-3">Before you apply</h2>
+      <ul class="space-y-2 text-sm text-slate-300">
+        <li>• You must be at least <strong class="text-white">16 years old</strong>.</li>
+        <li>• You must have been active in the Team Vrak Discord for at least <strong class="text-white">2 weeks</strong> with a clean record.</li>
+        <li>• Take your time—one-word or low-effort answers will be automatically declined.</li>
+      </ul>
+    </div>
+
+    <!-- Application Form -->
+    <form id="appForm" class="space-y-8 bg-slate-900/80 border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-2xl" novalidate>
+
+      <!-- Honeypot anti-spam (ne pas supprimer) -->
+      <div class="hp-field" aria-hidden="true">
+        <label for="website">Leave this field empty</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <!-- Section 1: Basic Info -->
+      <div class="space-y-5">
+        <h3 class="text-xl font-bold text-white border-b border-slate-800 pb-2">1. Basic Information</h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="discordUser" class="block text-sm font-medium text-slate-300 mb-1">Discord Username & ID *</label>
+            <input type="text" id="discordUser" name="discordUser" required maxlength="100" placeholder="username (123456789012345678)"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-4 py-2.5 text-white focus:border-indigo-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label for="age" class="block text-sm font-medium text-slate-300 mb-1">Age *</label>
+            <select id="age" name="age" required
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-4 py-2.5 text-white focus:border-indigo-500 focus:outline-none">
+              <option value="" disabled selected>Select your age range</option>
+              <option value="16 - 17">16 – 17</option>
+              <option value="18 - 20">18 – 20</option>
+              <option value="21+">21+</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="timezone" class="block text-sm font-medium text-slate-300 mb-1">Timezone *</label>
+            <input type="text" id="timezone" name="timezone" required maxlength="50" placeholder="e.g., EST / UTC-5, CET / UTC+1"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-4 py-2.5 text-white focus:border-indigo-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label for="availability" class="block text-sm font-medium text-slate-300 mb-1">Weekly Availability *</label>
+            <select id="availability" name="availability" required
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-4 py-2.5 text-white focus:border-indigo-500 focus:outline-none">
+              <option value="" disabled selected>Hours per week</option>
+              <option value="5 - 10 hours">5 – 10 hours / week</option>
+              <option value="10 - 20 hours">10 – 20 hours / week</option>
+              <option value="20+ hours">20+ hours / week</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="languages" class="block text-sm font-medium text-slate-300 mb-1">Languages Spoken Fluently *</label>
+            <input type="text" id="languages" name="languages" required maxlength="100" placeholder="e.g., English, French, Spanish"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-4 py-2.5 text-white focus:border-indigo-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label for="hasMic" class="block text-sm font-medium text-slate-300 mb-1">Working Mic for Voice Interview? *</label>
+            <select id="hasMic" name="hasMic" required
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-4 py-2.5 text-white focus:border-indigo-500 focus:outline-none">
+              <option value="" disabled selected>Select an option</option>
+              <option value="Yes">Yes, I have a working mic</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Experience -->
+      <div class="space-y-5">
+        <h3 class="text-xl font-bold text-white border-b border-slate-800 pb-2">2. Games & Experience</h3>
+
+        <fieldset>
+          <legend class="block text-sm font-medium text-slate-300 mb-2">Which Team Vrak projects are you most familiar with? *</legend>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <label class="flex items-center space-x-2.5 bg-slate-950 p-3 rounded-lg border border-slate-800 cursor-pointer hover:border-slate-700">
+              <input type="checkbox" name="projects" value="Roblox Games" class="h-4 w-4 accent-indigo-500" />
+              <span>Roblox Games</span>
+            </label>
+            <label class="flex items-center space-x-2.5 bg-slate-950 p-3 rounded-lg border border-slate-800 cursor-pointer hover:border-slate-700">
+              <input type="checkbox" name="projects" value="Minecraft Modpacks" class="h-4 w-4 accent-indigo-500" />
+              <span>Minecraft Modpacks</span>
+            </label>
+            <label class="flex items-center space-x-2.5 bg-slate-950 p-3 rounded-lg border border-slate-800 cursor-pointer hover:border-slate-700">
+              <input type="checkbox" name="projects" value="Main Standalone Game" class="h-4 w-4 accent-indigo-500" />
+              <span>Main Standalone Game</span>
+            </label>
+            <label class="flex items-center space-x-2.5 bg-slate-950 p-3 rounded-lg border border-slate-800 cursor-pointer hover:border-slate-700">
+              <input type="checkbox" name="projects" value="General Discord Community" class="h-4 w-4 accent-indigo-500" />
+              <span>General Discord Community</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="experience" class="block text-sm font-medium text-slate-300 mb-1">Previous Moderation Experience *</label>
+          <textarea id="experience" name="experience" required rows="3" minlength="30" maxlength="500"
+            placeholder="Tell us about servers/communities you've moderated, their rough size, and your role. If none, tell us why you'd be a great fit! (30–500 characters)"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-4 py-2.5 text-white focus:border-indigo-500 focus:outline-none"></textarea>
+        </div>
+
+        <div>
+          <label for="motivation" class="block text-sm font-medium text-slate-300 mb-1">Why do you want to moderate for Team Vrak? *</label>
+          <textarea id="motivation" name="motivation" required rows="3" minlength="30" maxlength="500"
+            placeholder="What motivates you to join our staff team? (30–500 characters)"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-4 py-2.5 text-white focus:border-indigo-500 focus:outline-none"></textarea>
+        </div>
+      </div>
+
+      <!-- Section 3: Scenarios -->
+      <div class="space-y-5">
+        <h3 class="text-xl font-bold text-white border-b border-slate-800 pb-2">3. Scenario Questions</h3>
+        <p class="text-xs text-slate-500">Each answer must be between 30 and 500 characters.</p>
+
+        <div>
+          <label for="scenario1" class="block text-sm font-medium text-slate-300 mb-1">
+            Scenario 1: Someone posts a fake Nitro/Robux scam link in #general and pings @everyone. What steps do you take? *
+          </label>
+          <textarea id="scenario1" name="scenario1" required rows="3" minlength="30" maxlength="500"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-4 py-2.5 text-white focus:border-indigo-500 focus:outline-none"></textarea>
+        </div>
+
+        <div>
+          <label for="scenario2" class="block text-sm font-medium text-slate-300 mb-1">
+            Scenario 2: A player gets angry and starts insulting the devs because an update is delayed. How do you handle it? *
+          </label>
+          <textarea id="scenario2" name="scenario2" required rows="3" minlength="30" maxlength="500"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-4 py-2.5 text-white focus:border-indigo-500 focus:outline-none"></textarea>
+        </div>
+
+        <div>
+          <label for="scenario3" class="block text-sm font-medium text-slate-300 mb-1">
+            Scenario 3: Someone posts a game-breaking dupe/exploit publicly in #bug-reports. What do you do? *
+          </label>
+          <textarea id="scenario3" name="scenario3" required rows="3" minlength="30" maxlength="500"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-4 py-2.5 text-white focus:border-indigo-500 focus:outline-none"></textarea>
+        </div>
+
+        <div>
+          <label for="scenario4" class="block text-sm font-medium text-slate-300 mb-1">
+            Scenario 4: One of your close friends on the server breaks a rule in chat. How do you react? *
+          </label>
+          <textarea id="scenario4" name="scenario4" required rows="3" minlength="30" maxlength="500"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-4 py-2.5 text-white focus:border-indigo-500 focus:outline-none"></textarea>
+        </div>
+      </div>
+
+      <!-- Confirmation -->
+      <div class="pt-2">
+        <label class="flex items-start space-x-3 text-sm text-slate-300 cursor-pointer">
+          <input type="checkbox" id="confirm" required class="mt-1 h-4 w-4 accent-indigo-500" />
+          <span>I confirm that all information is accurate, and I understand that DMing staff to ask about my application will result in an automatic denial.</span>
+        </label>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" id="submitBtn"
+        class="w-full py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-base transition shadow-lg shadow-indigo-600/20 disabled:opacity-50 disabled:cursor-not-allowed">
+        Submit Application 🚀
+      </button>
+
+      <!-- Feedback Message -->
+      <div id="statusMsg" role="status" aria-live="polite" class="hidden rounded-xl p-4 text-sm font-medium text-center"></div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('appForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    const BTN_LABEL = 'Submit Application 🚀';
+    const MIN_LEN = 30;
+
+    const LONG_FIELDS = ['experience', 'motivation', 'scenario1', 'scenario2', 'scenario3', 'scenario4'];
+
+    function showStatus(message, type) {
+      statusMsg.textContent = message;
+      const base = 'rounded-xl p-4 text-sm font-medium text-center border ';
+      statusMsg.className = base + (type === 'success'
+        ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
+        : 'bg-red-500/10 text-red-400 border-red-500/20');
+    }
+
+    function resetButton() {
+      submitBtn.disabled = false;
+      submitBtn.textContent = BTN_LABEL;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusMsg.classList.add('hidden');
+
+      // Validation native du navigateur (champs requis, minlength, etc.)
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const formData = new FormData(form);
+
+      // Honeypot : si rempli, on simule un succès sans rien envoyer
+      if (formData.get('website')) {
+        showStatus('✅ Application submitted!', 'success');
+        form.reset();
+        return;
+      }
+
+      // Au moins un projet sélectionné
+      const projects = formData.getAll('projects');
+      if (projects.length === 0) {
+        showStatus('Please select at least one Team Vrak project you are familiar with.', 'error');
+        return;
+      }
+
+      // Réponses longues : minimum de caractères hors espaces superflus
+      for (const field of LONG_FIELDS) {
+        if (String(formData.get(field) || '').trim().length < MIN_LEN) {
+          showStatus(`Please write at least ${MIN_LEN} characters in each long answer.`, 'error');
+          form.elements[field].focus();
+          return;
+        }
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending application...';
+
+      const payload = {
+        discordUser: formData.get('discordUser'),
+        age: formData.get('age'),
+        timezone: formData.get('timezone'),
+        availability: formData.get('availability'),
+        languages: formData.get('languages'),
+        hasMic: formData.get('hasMic'),
+        projects: projects.join(', '),
+        experience: formData.get('experience'),
+        motivation: formData.get('motivation'),
+        scenario1: formData.get('scenario1'),
+        scenario2: formData.get('scenario2'),
+        scenario3: formData.get('scenario3'),
+        scenario4: formData.get('scenario4'),
+        website: formData.get('website'), // honeypot, vérifié aussi côté serveur
+      };
+
+      try {
+        const res = await fetch('/api/apply', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        if (!res.ok) throw new Error('Failed to submit');
+
+        showStatus('✅ Application submitted! Keep your Discord DMs open—we will reach out if you are shortlisted.', 'success');
+        form.reset();
+        submitBtn.textContent = 'Submitted!';
+      } catch (err) {
+        showStatus('❌ Something went wrong while sending your application. Please try again later.', 'error');
+        resetButton();
+      }
+    });
+  </script>
+</body>
+</html>
